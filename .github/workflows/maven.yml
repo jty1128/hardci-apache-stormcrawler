@@ -16,17 +16,8 @@
 name: Java CI with Maven
 
 on:
-  # Run CI on Pushes to "main"" or on pull requests targeting "main".
   push:
-    branches:
-      - main
-    paths-ignore:
-      - 'docs/**'
-  pull_request:
-    branches:
-      - main
-    paths-ignore:
-      - 'docs/**'
+    branches: ["hardci300-*"]
 
 jobs:
   rat:
@@ -37,8 +28,8 @@ jobs:
         with:
           path: ~/.m2/repository
           key: rat-maven-${{ hashFiles('**/pom.xml') }}
-      - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 25
@@ -63,7 +54,7 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-maven-
     - name: Set up JDK ${{ matrix.java }}
-      uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
         java-version: ${{ matrix.java }}
