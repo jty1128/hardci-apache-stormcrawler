@@ -20,7 +20,9 @@ package org.apache.stormcrawler.parse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.apache.stormcrawler.Constants;
 import org.apache.stormcrawler.Metadata;
 import org.apache.stormcrawler.bolt.JSoupParserBolt;
@@ -52,7 +54,9 @@ class StackOverflowTest extends ParsingTester {
      */
     @Test
     void testNamespaceExtraction() throws IOException {
-        prepareParserBolt("test.parsefilters.json");
+        Map<String, Object> parserConfig = new HashMap<>();
+        parserConfig.put("jsoup.filters.config.file", "test.jsoupfilters.json");
+        prepareParserBolt("test.parsefilters.json", parserConfig);
         Metadata metadata = new Metadata();
         parse("https://stormcrawler.apache.org", "stackexception.html", metadata);
         Assertions.assertEquals(1, output.getEmitted().size());
